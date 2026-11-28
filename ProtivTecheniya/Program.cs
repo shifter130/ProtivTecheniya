@@ -11,19 +11,22 @@ namespace ProtivTecheniya
     {
         public static void Main(string[] args)
         {
-            Loader loader = new Loader();
-            Configurator configurator = new Configurator();
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
             Console.Title = "Против Течения - порт телеигры с РТС.Медиа";
-            Console.WriteLine("Загрузка вопросов...");
-            int totalq = loader.LoadQuestions();
-            Console.WriteLine("ЗАГРУЖЕНО ВОПРОСОВ: " + totalq);
+            if (Loader.questions.Count == 0) {
+                Console.WriteLine("Загрузка вопросов...");
+                int totalq = Loader.LoadQuestions();
+                Console.WriteLine("ЗАГРУЖЕНО ВОПРОСОВ: " + totalq);  
+            }
             Console.WriteLine("Загрузка конфигурации...");
             Rulesetator.RestoreRuleset();
-            if (configurator.Read("skipmenu") == "1")
+            if (Configurator.Read("skipmenu") == "1")
             {
                 if (!args.Contains("/noskip"))
                 {
-                    GameManager gamemanager = new GameManager(loader);
+                    GameManager gamemanager = new GameManager();
                     gamemanager.LetTheFlamesBegin();
                 }
             }
@@ -56,7 +59,7 @@ namespace ProtivTecheniya
                 var choice = Console.ReadLine();
                 switch (choice) { 
                     case "1":
-                        GameManager gamemanager = new GameManager(loader);
+                        GameManager gamemanager = new GameManager();
                         gamemanager.LetTheFlamesBegin();
                         break;
                     case "2":
@@ -78,7 +81,7 @@ namespace ProtivTecheniya
             Configurator configurator = new Configurator();
             Console.WriteLine("==============НАСТРОЙКИ==============");
             Console.WriteLine("Введите номер параметра для изменения.");
-            Console.WriteLine("1. Пропуск игрового меню при запуске (skipmenu) - " + configurator.Read("skipmenu"));
+            Console.WriteLine("1. Пропуск игрового меню при запуске (skipmenu) - " + Configurator.Read("skipmenu"));
             Console.WriteLine("2. Выбрать рулсет");
             Console.WriteLine("3. Вернуться");
             Console.Write("Ваш выбор: ");
@@ -88,7 +91,7 @@ namespace ProtivTecheniya
                 case "1":
                     Console.Write("Введите значение (1 либо 0): ");
                     var InputVal = Console.ReadLine();
-                    configurator.OverrideWrite("skipmenu", InputVal);
+                    Configurator.OverrideWrite("skipmenu", InputVal);
                     Console.WriteLine("Надеюсь, записалось!");
                     return;
                 case "2":

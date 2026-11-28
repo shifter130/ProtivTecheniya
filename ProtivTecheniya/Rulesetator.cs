@@ -16,16 +16,16 @@ namespace ProtivTecheniya
         public static int secondTimer;
 
         public static void RestoreRuleset() {
-            Configurator configurator = new Configurator();
+            Configurator Configurator = new Configurator();
             try
             {
-                jackpot = Convert.ToInt32(configurator.Read("jackpot"));
-                ostatok = Convert.ToInt32(configurator.Read("ostatok"));
-                decrspeed = Convert.ToInt32(configurator.Read("decrspeed"));
-                freezeab = Convert.ToBoolean(configurator.Read("freezeab"));
-                atfreezefrom = Convert.ToInt32(configurator.Read("atfreezefrom"));
-                firstTimer = Convert.ToInt32(configurator.Read("firstTimer"));
-                secondTimer = Convert.ToInt32(configurator.Read("secondTimer"));
+                jackpot = Convert.ToInt32(Configurator.Read("jackpot"));
+                ostatok = Convert.ToInt32(Configurator.Read("ostatok"));
+                decrspeed = Convert.ToInt32(Configurator.Read("decrspeed"));
+                freezeab = Convert.ToBoolean(Configurator.Read("freezeab"));
+                atfreezefrom = Convert.ToInt32(Configurator.Read("atfreezefrom"));
+                firstTimer = Convert.ToInt32(Configurator.Read("firstTimer"));
+                secondTimer = Convert.ToInt32(Configurator.Read("secondTimer"));
             }
             catch (FormatException ex) {
                 Console.WriteLine("Конфигурация рулсетов повреждена. Восстановите параметры через настройки.");
@@ -39,7 +39,7 @@ namespace ProtivTecheniya
         //извините за тавтологию в названии следующего метода xd
         public static void SetRuleset()
         {
-            Configurator configurator = new Configurator();
+            Configurator Configurator = new Configurator();
             Console.WriteLine("Введите номер рулсета, или любые данные для выода.");
             Console.WriteLine("1. 1 сезон (250/150/1/false/0/150/150)");
             Console.WriteLine("2. 1 сезон (новогодние) (600/300/2/false/0/150/150)");
@@ -47,23 +47,23 @@ namespace ProtivTecheniya
             var choice = Console.ReadLine();
             switch (choice) { 
                 case "1":
-                    configurator.OverrideWrite("jackpot", "250");
-                    configurator.OverrideWrite("ostatok", "150");
-                    configurator.OverrideWrite("decrspeed", "1");
-                    configurator.OverrideWrite("freezeab", "false");
-                    configurator.OverrideWrite("atfreezefrom", "0");
-                    configurator.OverrideWrite("firstTimer", "150");
-                    configurator.OverrideWrite("secondTimer", "150");
+                    Configurator.OverrideWrite("jackpot", "250");
+                    Configurator.OverrideWrite("ostatok", "150");
+                    Configurator.OverrideWrite("decrspeed", "1");
+                    Configurator.OverrideWrite("freezeab", "false");
+                    Configurator.OverrideWrite("atfreezefrom", "0");
+                    Configurator.OverrideWrite("firstTimer", "150");
+                    Configurator.OverrideWrite("secondTimer", "150");
                     Console.WriteLine("Перезапустите игру для применения настроек!");
                     break;
                 case "2":
-                    configurator.OverrideWrite("jackpot", "600");
-                    configurator.OverrideWrite("ostatok", "300");
-                    configurator.OverrideWrite("decrspeed", "2");
-                    configurator.OverrideWrite("freezeab", "false");
-                    configurator.OverrideWrite("atfreezefrom", "0");
-                    configurator.OverrideWrite("firstTimer", "150");
-                    configurator.OverrideWrite("secondTimer", "150");
+                    Configurator.OverrideWrite("jackpot", "600");
+                    Configurator.OverrideWrite("ostatok", "300");
+                    Configurator.OverrideWrite("decrspeed", "2");
+                    Configurator.OverrideWrite("freezeab", "false");
+                    Configurator.OverrideWrite("atfreezefrom", "0");
+                    Configurator.OverrideWrite("firstTimer", "150");
+                    Configurator.OverrideWrite("secondTimer", "150");
                     Console.WriteLine("Перезапустите игру для применения настроек!");
                     break;
                 default:

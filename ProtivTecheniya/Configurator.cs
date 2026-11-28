@@ -13,7 +13,7 @@ namespace ProtivTecheniya
         /// </summary>
         /// <param name="key">Ключ, значение которого нужно достать</param>
         /// <returns>Значение ключа</returns>
-        public string Read(string key) 
+        public static string Read(string key) 
         {
             if (!File.Exists("Config.txt")) 
             {
@@ -42,7 +42,7 @@ namespace ProtivTecheniya
         /// </summary>
         /// <param name="key">Ключ, значение которого нужно записать</param>
         /// <param name="value">Значение которое нужно записать</param>
-        public void Write(string key, string value)
+        public static void Write(string key, string value)
         {
             if (!File.Exists("Config.txt"))
             {
@@ -75,7 +75,7 @@ namespace ProtivTecheniya
         /// </summary>
         /// <param name="key">Ключ, значение которого нужно записать</param>
         /// <param name="value">Значение которое нужно записать</param>
-        public void OverrideWrite(string key, string value)
+        public static void OverrideWrite(string key, string value)
         {
             if (!File.Exists("Config.txt"))
             {

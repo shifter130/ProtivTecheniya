@@ -8,9 +8,9 @@ namespace ProtivTecheniya.Questionator
 {
     public class Loader
     {
-        public List<StructModel.Question> questions = new List<StructModel.Question>();
+        public static List<StructModel.Question> questions = new List<StructModel.Question>();
 
-        public int LoadQuestions() {
+        public static int LoadQuestions() {
             int totalquestions = 0;
             try
             {

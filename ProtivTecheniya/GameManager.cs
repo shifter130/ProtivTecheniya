@@ -15,15 +15,8 @@ namespace ProtivTecheniya
         protected bool JackpotFlag = true;
 
         protected Random random = new Random();
-        private Loader loader;
 
         public int secondTimer;
-
-        public GameManager(Loader loader)
-        {
-            this.loader = loader;
-        }
-
 
         /// <summary>
         /// Запускает "game process"
@@ -33,20 +26,21 @@ namespace ProtivTecheniya
             // Console.WriteLine("Вот, я хз как асинхронный таймер 150 секунд завести так шо придётся потоки юзать((");
             Console.WriteLine("Ознакомьтесь с файлами в мануале readme.pdf (согласно выбранному рулсету!). Как только прочитаете - нажмите любую кнопку.");
             Console.ReadKey();
-            int qi = loader.questions.Count;
+            int qi = Loader.questions.Count;
             while (qi > 1)
             {
                 qi--;
                 int j = random.Next(qi + 1);
-                var temp = loader.questions[qi];
-                loader.questions[qi] = loader.questions[j];
-                loader.questions[j] = temp;
+                var temp = Loader.questions[qi];
+                Loader.questions[qi] = Loader.questions[j];
+                Loader.questions[j] = temp;
             }
             Thread bankandtimer = new Thread(TimerAndBank);
             bankandtimer.Start();
             for (int cq = 0; cq != 21; cq++)
             {
                 if (GameOverFlag == true) {
+                    bankandtimer.Abort();
                     Console.WriteLine("Игра окончена!!!");
                     Console.WriteLine("Вы проиграли!!!");
                     Console.WriteLine("Возвращаемся в главное меню...");
@@ -55,9 +49,9 @@ namespace ProtivTecheniya
                 }
                 int friendlyCq = cq + 1;
                 Console.WriteLine("ВОПРОС " + friendlyCq + "!");
-                Console.WriteLine(loader.questions[cq].question + " " + ShuffleAnswers(loader.questions[cq].incorrect, loader.questions[cq].correct) + "?");
+                Console.WriteLine(Loader.questions[cq].question + " " + ShuffleAnswers(Loader.questions[cq].incorrect, Loader.questions[cq].correct) + "?");
                 string ans = Console.ReadLine();
-                if (ans == loader.questions[cq].incorrect)
+                if (ans == Loader.questions[cq].incorrect)
                 {
                     Console.Clear();
                     Console.WriteLine("Отлично, идём дальше:");
@@ -70,6 +64,7 @@ namespace ProtivTecheniya
             }
             if (JackpotFlag == true)
             {
+                bankandtimer.Abort();
                 Console.WriteLine("Поздравляем! Вы выиграли джекпот: " + Rulesetator.jackpot + " рублей!");
                 Console.WriteLine("Ввведите ваше имя, и мы запишем вас в текстовый файл рекордов!");
                 string username = Console.ReadLine();
@@ -77,17 +72,16 @@ namespace ProtivTecheniya
                 try
                 {
                     File.AppendAllText("records.txt", cookedstring, Encoding.UTF8);
-                    bankandtimer.Abort();
                     Program.Main(new string[] { "/noskip" });
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine("Возникла проблема при сохранении рекорда: " + ex.Message);
-                    bankandtimer.Abort();
                     Program.Main(new string[] { "/noskip" });
                 }
             }
             else {
+                bankandtimer.Abort();
                 int localbank = secondTimer;
                 Console.WriteLine("Поздравляем! Вы выиграли " + localbank + " рублей!");
                 Console.WriteLine("Ввведите ваше имя, и мы запишем вас в текстовый файл рекордов!");
@@ -96,13 +90,11 @@ namespace ProtivTecheniya
                 try
                 {
                     File.AppendAllText("records.txt", cookedstring, Encoding.UTF8);
-                    bankandtimer.Abort();
                     Program.Main(new string[] { "/noskip" });
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine("Возникла проблема при сохранении рекорда: " + ex.Message);
-                    bankandtimer.Abort();
                     Program.Main(new string[] { "/noskip" });
                 }
             }
