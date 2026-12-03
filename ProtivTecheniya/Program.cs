@@ -46,8 +46,7 @@ namespace ProtivTecheniya
             Console.BackgroundColor = ConsoleColor.Black;
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("Порт телеигры с РТC.Медиа");
-            Console.WriteLine("Джекпот и правила из 1 сезона.");
-            Console.WriteLine("Ознакомьтесь с правилами на сайте GameShows.ru: http://clck.ru/3WtLjy");
+            Console.WriteLine("Ознакомьтесь с правилами в readme.pdf");
             while (true) {
                 Console.Title = "Против Течения - порт телеигры с РТС.Медиа";
                 Console.WriteLine("=====ИГРОВОЕ МЕНЮ=====");
@@ -78,11 +77,10 @@ namespace ProtivTecheniya
         }
 
         static void SettingSelected() {
-            Configurator configurator = new Configurator();
             Console.WriteLine("==============НАСТРОЙКИ==============");
             Console.WriteLine("Введите номер параметра для изменения.");
             Console.WriteLine("1. Пропуск игрового меню при запуске (skipmenu) - " + Configurator.Read("skipmenu"));
-            Console.WriteLine("2. Выбрать рулсет");
+            Console.WriteLine("2. Выбрать рулсет (текущий - " + Configurator.Read("rulesetname") + ")");
             Console.WriteLine("3. Вернуться");
             Console.Write("Ваш выбор: ");
             var choice = Console.ReadLine();

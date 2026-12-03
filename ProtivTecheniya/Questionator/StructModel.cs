@@ -12,7 +12,10 @@ namespace ProtivTecheniya.Questionator
             public string question;
             public string incorrect;
             public string correct;
+            /*public bool audiosupport;
+            public string audiofile;*/
 
+            // TODO: добавить bool a, string af
             public Question(string q, string i, string c)
             {
                 question = q;

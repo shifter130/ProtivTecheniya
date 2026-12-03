@@ -10,9 +10,10 @@ namespace ProtivTecheniya
 {
     class GameManager
     {
-        // это короче надо чтобы принудительно не убивать поток и т.д., короче смотрите магию кода:
+        // флаги, это же капец как удобно
         protected bool GameOverFlag = false;
         protected bool JackpotFlag = true;
+        protected bool FreezeFlag = false;
 
         protected Random random = new Random();
 
@@ -56,10 +57,79 @@ namespace ProtivTecheniya
                     Console.Clear();
                     Console.WriteLine("Отлично, идём дальше:");
                 }
-                else {
+                else if (ans == "СТОП" || ans == "стоп" || ans == "Стоп") {
+                    if (GameOverFlag == true) {
+                        Console.WriteLine("А вы всё равно банкрот");
+                        Program.Main(new string[] { "/noskip" });
+                        break;
+                    }
+                    if (Rulesetator.freezeab == true)
+                    {
+                        if (JackpotFlag == false)
+                        {
+                            if (secondTimer < Rulesetator.atfreezefrom)
+                            {
+                                bankandtimer.Abort();
+                                Console.Title = "Игра заморожена! Вы заберёте с собой " + secondTimer.ToString() + Sklon(secondTimer.ToString());
+                                Console.WriteLine("Игра заморожена!");
+                                Console.WriteLine("Если вы ответите на 21 вопрос подряд неверно, вы заберёте с собой " + secondTimer.ToString() + Sklon(secondTimer.ToString()));
+                                Console.WriteLine("Если вы опечатаетесь, либо ответите верно - вы проиграете и уйдёте ни с чем.");
+                                Console.WriteLine("При этом, время идти не будет.");
+                                Console.WriteLine("Нажмите любую кнопку, когда будете готовы.");
+                                FreezeFlag = true;
+                                Console.ReadKey();
+                                break;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Вы ещё не достигли момента, когда можно заморозить игру!");
+                                cq--;
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Заморозить игру во время первых 150 секунд нельзя!");
+                            cq--;
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Ваш рулсет не поддерживает заморозку игры!");
+                        cq--;
+                    }
+                }
+                else
+                {
                     Console.Clear();
                     Console.WriteLine("Вы ответили верно, либо опечатались. Цепочка начинается сначала:");
                     cq = -1;
+                }
+            }
+            if (FreezeFlag == true) {
+                for (int cq = 0; cq != 21; cq++)
+                {
+                    if (GameOverFlag == true)
+                    {
+                        bankandtimer.Abort();
+                        Console.WriteLine("Игра окончена!!!");
+                        Console.WriteLine("Вы проиграли!!!");
+                        Console.WriteLine("Возвращаемся в главное меню...");
+                        Program.Main(new string[] { "/noskip" });
+                        break;
+                    }
+                    int friendlyCq = cq + 1;
+                    Console.WriteLine("ВОПРОС " + friendlyCq + "!");
+                    Console.WriteLine(Loader.questions[cq].question + " " + ShuffleAnswers(Loader.questions[cq].incorrect, Loader.questions[cq].correct) + "?");
+                    string ans = Console.ReadLine();
+                    if (ans == Loader.questions[cq].incorrect)
+                    {
+                        Console.Clear();
+                        Console.WriteLine("Отлично, идём дальше:");
+                    }
+                    else
+                    {
+                        GameOverFlag = true;
+                    }
                 }
             }
             if (JackpotFlag == true)
@@ -120,12 +190,12 @@ namespace ProtivTecheniya
         }
 
         void TimerAndBank() {
-            for (int firstTimer = Rulesetator.firstTimer; firstTimer != 0; firstTimer--) {
+            for (int firstTimer = Rulesetator.firstTimer; firstTimer > 0; firstTimer--) {
                 Thread.Sleep(1000);
                 Console.Title = "ОСТАВШЕЕСЯ ВРЕМЯ: " + firstTimer + Sklon(firstTimer);
             }
             JackpotFlag = false;
-            for (secondTimer = Rulesetator.ostatok; secondTimer != -1; secondTimer -= Rulesetator.decrspeed)
+            for (secondTimer = Rulesetator.ostatok; secondTimer > -1; secondTimer -= Rulesetator.decrspeed)
             {
                 Thread.Sleep(1000);
                 Console.Title = "БАНК: " + secondTimer + Sklon(Convert.ToString(secondTimer));

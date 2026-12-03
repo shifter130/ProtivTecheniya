@@ -9,3 +9,4 @@ freezeab=false
 atfreezefrom=0
 firstTimer=150
 secondTimer=150
+rulesetname=1 сезон
